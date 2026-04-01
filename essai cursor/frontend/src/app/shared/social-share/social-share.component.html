@@ -1,0 +1,46 @@
+<div class="social-share" [class.compact]="compact">
+  <!-- Titre et description -->
+  <div *ngIf="showTitle || showDescription" class="share-info">
+    <h4 *ngIf="showTitle" class="share-title">{{ shareData.title }}</h4>
+    <p *ngIf="showDescription" class="share-description">
+      {{ shareData.description }}
+    </p>
+  </div>
+
+  <!-- Boutons de partage -->
+  <div class="share-buttons" [class.compact-layout]="compact">
+    <button
+      *ngFor="let platform of socialPlatforms"
+      class="share-button"
+      [style.background-color]="platform.color"
+      [title]="'Partager sur ' + platform.name"
+      (click)="shareOnPlatform(platform)"
+      type="button"
+    >
+      <i [class]="platform.icon"></i>
+      <span *ngIf="!compact" class="platform-name">{{ platform.name }}</span>
+
+      <!-- Compteur de partages (optionnel) -->
+      <span
+        *ngIf="!compact && platform.name !== 'Copy Link'"
+        class="share-count"
+      >
+        {{ getShareCount(platform.name) }}
+      </span>
+    </button>
+  </div>
+
+  <!-- Statistiques de partage -->
+  <div *ngIf="!compact" class="share-stats">
+    <div class="total-shares">
+      <i class="fas fa-share-alt"></i>
+      <span>Total: {{ getTotalShares() }} partages</span>
+    </div>
+  </div>
+
+  <!-- Message de confirmation -->
+  <div class="share-message" *ngIf="false">
+    <i class="fas fa-check-circle"></i>
+    <span>Contenu partagé avec succès !</span>
+  </div>
+</div>

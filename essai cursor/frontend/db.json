@@ -1,0 +1,117 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "name": "Concert Jazz en Plein Air",
+      "category": "Musique",
+      "location": "Parc de la Ville",
+      "date": "2024-12-25T19:00:00",
+      "price": 45,
+      "imageUrl": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",
+      "description": "Une soirée magique de jazz en plein air avec des artistes locaux et internationaux."
+    },
+    {
+      "id": "2",
+      "name": "Festival de Théâtre",
+      "category": "Théâtre",
+      "location": "Théâtre Municipal",
+      "date": "2024-12-28T20:00:00",
+      "price": 35,
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+      "description": "Découvrez les meilleures pièces de théâtre de la saison."
+    },
+    {
+      "id": "3",
+      "name": "Match de Football Local",
+      "category": "Sport",
+      "location": "Stade Municipal",
+      "date": "2024-12-30T15:00:00",
+      "price": 25,
+      "imageUrl": "https://images.unsplash.com/photo-1579952363873-27d3bade9f55?w=400",
+      "description": "Supportez votre équipe locale dans ce match décisif de la saison."
+    },
+    {
+      "id": "4",
+      "name": "Exposition d'Art Moderne",
+      "category": "Art",
+      "location": "Galerie d'Art Contemporain",
+      "date": "2024-12-27T10:00:00",
+      "price": 15,
+      "imageUrl": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400",
+      "description": "Découvrez les œuvres d'artistes contemporains émergents."
+    },
+    {
+      "id": "5",
+      "name": "Conférence Tech Innovation",
+      "category": "Conférence",
+      "location": "Centre de Congrès",
+      "date": "2024-12-29T14:00:00",
+      "price": 60,
+      "imageUrl": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=400",
+      "description": "Les dernières innovations technologiques présentées par des experts du secteur."
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Bechir Bf",
+      "email": "bechir.bf2@gmail.com",
+      "password": "password123"
+    },
+    {
+      "id": "2",
+      "name": "Omar Bf",
+      "email": "omar.bf@gmail.com",
+      "password": "password123"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "1",
+      "eventId": 1,
+      "fullName": "Omar Bf",
+      "email": "omar.bf@gmail.com",
+      "quantity": 2,
+      "userId": 1,
+      "createdAt": "2024-12-20T10:00:00"
+    },
+    {
+      "id": "2",
+      "eventId": 3,
+      "fullName": "Bechir Bf",
+      "email": "bechir.bf2@gmail.com",
+      "quantity": 1,
+      "userId": 2,
+      "createdAt": "2024-12-20T11:00:00"
+    },
+    {
+      "id": "28e7",
+      "eventId": 1,
+      "fullName": "Ines Arous",
+      "email": "ines.arous@gmail.com",
+      "quantity": 2
+    },
+    {
+      "id": "4807",
+      "eventId": 4,
+      "fullName": "Hassan Mzid",
+      "email": "hassan.mzid@gmail.com",
+      "quantity": 4
+    },
+    {
+      "id": "895d",
+      "eventId": 5,
+      "fullName": "Mohamed Mahdi",
+      "email": "mohamed.mahd@gmail.com",
+      "quantity": 3
+    },
+    {
+      "id": "ff29",
+      "eventId": 5,
+      "fullName": "bfcx",
+      "email": "bechir.bf2@gmail.com",
+      "quantity": 1
+    }
+  ],
+  "messages": []
+}

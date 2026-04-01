@@ -1,0 +1,71 @@
+<div class="container py-5">
+  <h2>Créer un compte</h2>
+
+  <app-notification
+    *ngIf="notification"
+    [notification]="notification"
+    (closeNotification)="closeNotification()"
+  ></app-notification>
+
+  <form [formGroup]="registerForm" (ngSubmit)="submit()" novalidate>
+    <div class="mb-3">
+      <label for="name">Nom</label>
+      <input id="name" class="form-control" formControlName="name" />
+      <div class="text-danger small" *ngIf="getErrorMessage('name')">
+        {{ getErrorMessage("name") }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        class="form-control"
+        type="email"
+        formControlName="email"
+      />
+      <div class="text-danger small" *ngIf="getErrorMessage('email')">
+        {{ getErrorMessage("email") }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="password">Mot de passe</label>
+      <input
+        id="password"
+        class="form-control"
+        type="password"
+        formControlName="password"
+      />
+
+      <div class="password-meter mt-2">
+        <div class="bar" [class.filled]="passwordStrengthScore >= 1"></div>
+        <div class="bar" [class.filled]="passwordStrengthScore >= 2"></div>
+        <div class="bar" [class.filled]="passwordStrengthScore >= 3"></div>
+        <div class="bar" [class.filled]="passwordStrengthScore >= 4"></div>
+        <span class="label">Force: {{ passwordStrengthLabel }}</span>
+      </div>
+
+      <div class="text-danger small" *ngIf="getErrorMessage('password')">
+        {{ getErrorMessage("password") }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="confirmPassword">Confirmer le mot de passe</label>
+      <input
+        id="confirmPassword"
+        class="form-control"
+        type="password"
+        formControlName="confirmPassword"
+      />
+      <div class="text-danger small" *ngIf="getErrorMessage('confirmPassword')">
+        {{ getErrorMessage("confirmPassword") }}
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? "En cours..." : "S'inscrire" }}
+    </button>
+  </form>
+</div>

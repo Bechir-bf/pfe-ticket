@@ -1,0 +1,108 @@
+<section class="filter-bar" aria-labelledby="filter-bar-title">
+  <div class="filter-header">
+    <h4 id="filter-bar-title">🔍 Filtres et Recherche</h4>
+    <button
+      class="btn-clear"
+      (click)="clearFilters()"
+      type="button"
+      aria-label="Effacer les filtres"
+    >
+      <i class="fas fa-times" aria-hidden="true"></i>
+      <span class="visually-hidden">Effacer</span>
+    </button>
+  </div>
+
+  <div class="filter-content">
+    <!-- Barre de recherche -->
+    <div class="filter-group">
+      <label for="search">Recherche</label>
+      <div class="search-input">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input
+          id="search"
+          name="search"
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchInput($event)"
+          placeholder="Rechercher un événement..."
+          class="filter-input"
+          aria-label="Rechercher un événement"
+        />
+      </div>
+    </div>
+
+    <!-- Filtre par catégorie -->
+    <div class="filter-group">
+      <label for="category">Catégorie</label>
+      <select
+        id="category"
+        name="category"
+        [(ngModel)]="category"
+        (change)="applyFilter()"
+        class="filter-select"
+        aria-label="Filtrer par catégorie"
+      >
+        <option [value]="">Toutes les catégories</option>
+        <option
+          *ngFor="let cat of categories; trackBy: trackByIndex"
+          [value]="cat"
+        >
+          {{ cat }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Filtre par prix -->
+    <div class="filter-group">
+      <label for="price">Prix</label>
+      <select
+        id="price"
+        name="price"
+        [(ngModel)]="priceRange"
+        (change)="applyFilter()"
+        class="filter-select"
+        aria-label="Filtrer par prix"
+      >
+        <option [value]="">Tous les prix</option>
+        <option
+          *ngFor="let price of priceRanges; trackBy: trackByIndex"
+          [value]="price"
+        >
+          {{ price }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Filtre par date -->
+    <div class="filter-group">
+      <label for="date">Date</label>
+      <select
+        id="date"
+        name="date"
+        [(ngModel)]="dateRange"
+        (change)="applyFilter()"
+        class="filter-select"
+        aria-label="Filtrer par date"
+      >
+        <option [value]="">Toutes les dates</option>
+        <option
+          *ngFor="let date of dateRanges; trackBy: trackByIndex"
+          [value]="date"
+        >
+          {{ date }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Bouton d'application des filtres -->
+  <div class="filter-actions">
+    <button
+      class="btn-apply"
+      (click)="applyFilter()"
+      type="button"
+      aria-label="Appliquer les filtres"
+    >
+      <i class="fas fa-filter" aria-hidden="true"></i> Appliquer les filtres
+    </button>
+  </div>
+</section>

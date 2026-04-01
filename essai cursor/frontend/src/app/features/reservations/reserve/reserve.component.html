@@ -1,0 +1,38 @@
+<h2>Réserver des places</h2>
+<form #f="ngForm" (ngSubmit)="submit()" style="max-width: 400px">
+    <label>
+        Nom complet<br>
+        <input
+        type="text"
+        name="fullName"
+        [(ngModel)]="reservation.fullName"
+
+        required/>
+
+    </label><br><br>
+
+    <label>
+        Adresse e-mail <br>
+        <input
+        type="email"
+        name="email"
+        [(ngModel)]="reservation.email"
+
+        required/>
+
+    </label><br><br>
+
+    <label>
+        Nombre de places <br>
+        <input
+        type="number"
+        name="quantity"
+        min="1"
+        [(ngModel)]="reservation.quantity"
+        required/>
+
+    </label><br><br>
+
+    <button type="submit" [disabled]="!f.valid">Valider ma réservation</button>
+
+    </form>

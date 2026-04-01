@@ -1,0 +1,129 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo">
+        <span class="logo-icon">🎫</span>
+        <h1>Connexion</h1>
+      </div>
+      <p class="subtitle">
+        Connectez-vous à votre compte pour accéder à vos réservations
+      </p>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Formulaire de connexion -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fas fa-envelope"></i>
+          </span>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            [ngClass]="{
+              'form-control': true,
+              'is-invalid':
+                loginForm.get('email')?.invalid &&
+                loginForm.get('email')?.touched
+            }"
+            placeholder="votre@email.com"
+            autocomplete="email"
+          />
+        </div>
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            loginForm.get('email')?.invalid && loginForm.get('email')?.touched
+          "
+        >
+          {{ getErrorMessage("email") }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fas fa-lock"></i>
+          </span>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            formControlName="password"
+            [ngClass]="{
+              'form-control': true,
+              'is-invalid':
+                loginForm.get('password')?.invalid &&
+                loginForm.get('password')?.touched
+            }"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+            tabindex="-1"
+          >
+            <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            loginForm.get('password')?.invalid &&
+            loginForm.get('password')?.touched
+          "
+        >
+          {{ getErrorMessage("password") }}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn btn-primary btn-login"
+          [disabled]="loginForm.invalid || isLoading"
+        >
+          <span *ngIf="isLoading" class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+          </span>
+          <span *ngIf="!isLoading">Se connecter</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="login-footer">
+      <p class="no-account">
+        Vous n'avez pas de compte ?
+        <a [routerLink]="['/register']" class="link-register"
+          >Créer un compte</a
+        >
+      </p>
+
+      <div class="demo-credentials">
+        <h4>Comptes de démonstration</h4>
+        <div class="credential-item">
+          <strong>Email:</strong> bechir.bf2&#64;gmail.com
+        </div>
+        <div class="credential-item">
+          <strong>Mot de passe:</strong> password123
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Composant de notification -->
+  <app-notification
+    [notification]="notification"
+    (closeNotification)="closeNotification()"
+  ></app-notification>
+</div>

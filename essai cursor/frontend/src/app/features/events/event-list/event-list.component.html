@@ -1,0 +1,209 @@
+<div class="event-list">
+  <div class="event-header">
+    <h2>Liste des événements</h2>
+    <button class="btn btn-success" [routerLink]="['/event/new']">
+      <i class="fas fa-plus"></i> Nouvel événement
+    </button>
+  </div>
+
+  <app-filter-bar (filterChanged)="onFilter($event)"></app-filter-bar>
+
+  <!-- Contrôles du carrousel -->
+  <div class="carousel-controls" aria-label="Contrôles de la galerie">
+    <div class="controls-group" role="group" aria-label="Défilement">
+      <button
+        class="ctrl-btn"
+        (click)="scrollPrev()"
+        title="Précédent"
+        aria-label="Précédent"
+      >
+        ◀
+      </button>
+      <button
+        class="ctrl-btn"
+        (click)="togglePause()"
+        [attr.aria-pressed]="paused"
+        title="Pause / Lecture"
+        aria-label="Pause ou lecture"
+      >
+        {{ paused ? "▶" : "⏸" }}
+      </button>
+      <button
+        class="ctrl-btn"
+        (click)="scrollNext()"
+        title="Suivant"
+        aria-label="Suivant"
+      >
+        ▶
+      </button>
+    </div>
+
+    <div class="controls-group" role="group" aria-label="Vitesse">
+      <button
+        class="ctrl-btn"
+        [class.active]="speed === 'slow'"
+        (click)="setSpeed('slow')"
+      >
+        Lent
+      </button>
+      <button
+        class="ctrl-btn"
+        [class.active]="speed === 'normal'"
+        (click)="setSpeed('normal')"
+      >
+        Normal
+      </button>
+      <button
+        class="ctrl-btn"
+        [class.active]="speed === 'fast'"
+        (click)="setSpeed('fast')"
+      >
+        Rapide
+      </button>
+    </div>
+
+    <div class="controls-group" role="group" aria-label="Ratio image">
+      <button
+        class="ctrl-btn"
+        [class.active]="ratio === '16-9'"
+        (click)="setRatio('16-9')"
+      >
+        16:9
+      </button>
+      <button
+        class="ctrl-btn"
+        [class.active]="ratio === '4-3'"
+        (click)="setRatio('4-3')"
+      >
+        4:3
+      </button>
+      <button
+        class="ctrl-btn"
+        [class.active]="ratio === '1-1'"
+        (click)="setRatio('1-1')"
+      >
+        1:1
+      </button>
+    </div>
+  </div>
+
+  <!-- Statistiques de filtrage -->
+  <div class="filter-stats" *ngIf="filterStats.total > 0">
+    <div class="stats-card">
+      <div class="stat-item">
+        <span class="stat-label">Total événements</span>
+        <span class="stat-value">{{ filterStats.total }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Résultats filtrés</span>
+        <span class="stat-value">{{ filterStats.filtered }}</span>
+      </div>
+      <div class="stat-item" *ngIf="currentFilters.search">
+        <span class="stat-label">Recherche: "{{ currentFilters.search }}"</span>
+        <span class="stat-value">{{ filterStats.searchResults }}</span>
+      </div>
+      <div class="stat-item" *ngIf="currentFilters.category">
+        <span class="stat-label">Catégorie: {{ currentFilters.category }}</span>
+        <span class="stat-value">{{ filterStats.categoryResults }}</span>
+      </div>
+      <div class="stat-item" *ngIf="currentFilters.priceRange">
+        <span class="stat-label">Prix: {{ currentFilters.priceRange }}</span>
+        <span class="stat-value">{{ filterStats.priceResults }}</span>
+      </div>
+      <div class="stat-item" *ngIf="currentFilters.dateRange">
+        <span class="stat-label">Date: {{ currentFilters.dateRange }}</span>
+        <span class="stat-value">{{ filterStats.dateResults }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si aucun événement -->
+  <div
+    *ngIf="filteredEvents.length === 0 && events.length > 0"
+    class="no-events"
+  >
+    <i class="fas fa-search"></i>
+    <h3>Aucun événement trouvé</h3>
+    <p>Essayez de modifier vos critères de recherche ou de filtrage.</p>
+  </div>
+
+  <div *ngIf="events.length === 0" class="no-events">
+    <i class="fas fa-calendar-times"></i>
+    <h3>Aucun événement disponible</h3>
+    <p>Il n'y a actuellement aucun événement dans la base de données.</p>
+  </div>
+
+  <!-- Galerie horizontale continue (infinite loop) -->
+  <div
+    class="infinite-carousel"
+    [ngClass]="[speedClass, ratioClass, paused ? 'paused' : '']"
+    aria-label="Galerie des événements"
+    tabindex="0"
+  >
+    <div class="carousel-track" #track role="list" aria-live="polite">
+      <ng-container *ngFor="let _ of [0, 1]">
+        <article
+          class="event-card"
+          *ngFor="let event of filteredEvents; let idx = index"
+          role="listitem"
+          tabindex="-1"
+          [attr.data-idx]="idx"
+        >
+          <div class="event-media">
+            <img [src]="event.imageUrl" [alt]="event.name" />
+          </div>
+
+          <div class="event-body">
+            <h3 class="event-title">{{ event.name }}</h3>
+            <p class="event-meta">
+              {{ event.date | date : "dd/MM/yyyy HH:mm" }} •
+              {{ event.location }}
+            </p>
+            <p class="event-line">
+              <strong>Catégorie :</strong> {{ event.category }}
+            </p>
+            <p class="event-line">
+              <strong>Prix :</strong> {{ event.price }} DT
+            </p>
+
+            <div class="event-actions">
+              <button
+                class="btn btn-primary"
+                [routerLink]="['/event', event.id]"
+              >
+                Voir détails
+              </button>
+              <button
+                class="btn btn-warning"
+                [routerLink]="['/event/edit', event.id]"
+              >
+                Modifier
+              </button>
+              <button class="btn btn-danger" (click)="deleteEvent(event.id!)">
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </article>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div
+    class="carousel-pagination"
+    *ngIf="pageCount > 1"
+    role="tablist"
+    aria-label="Pagination de la galerie"
+  >
+    <button
+      *ngFor="let p of pages; let i = index"
+      class="dot"
+      [class.active]="i === activeIndex"
+      (click)="goTo(i)"
+      role="tab"
+      [attr.aria-selected]="i === activeIndex"
+      [attr.aria-label]="'Aller à l\'élément ' + (i + 1)"
+    ></button>
+  </div>
+</div>

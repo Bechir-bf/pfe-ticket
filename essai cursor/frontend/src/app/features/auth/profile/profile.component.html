@@ -1,0 +1,161 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <h2>Mon Profil</h2>
+    <button class="btn btn-danger" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </button>
+  </div>
+
+  <div class="profile-content">
+    <!-- Informations du profil -->
+    <div class="profile-section">
+      <h3>Informations personnelles</h3>
+      <form
+        [formGroup]="profileForm"
+        (ngSubmit)="onSubmit()"
+        class="profile-form"
+      >
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nom complet *</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              class="form-control"
+              [class.is-invalid]="
+                profileForm.get('name')?.invalid &&
+                profileForm.get('name')?.touched
+              "
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="
+                profileForm.get('name')?.invalid &&
+                profileForm.get('name')?.touched
+              "
+            >
+              {{ getErrorMessage("name") }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control"
+              [class.is-invalid]="
+                profileForm.get('email')?.invalid &&
+                profileForm.get('email')?.touched
+              "
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="
+                profileForm.get('email')?.invalid &&
+                profileForm.get('email')?.touched
+              "
+            >
+              {{ getErrorMessage("email") }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="currentPassword">Mot de passe actuel</label>
+            <input
+              type="password"
+              id="currentPassword"
+              formControlName="currentPassword"
+              class="form-control"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="newPassword">Nouveau mot de passe</label>
+            <input
+              type="password"
+              id="newPassword"
+              formControlName="newPassword"
+              class="form-control"
+              [class.is-invalid]="
+                profileForm.get('newPassword')?.invalid &&
+                profileForm.get('newPassword')?.touched
+              "
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="
+                profileForm.get('newPassword')?.invalid &&
+                profileForm.get('newPassword')?.touched
+              "
+            >
+              {{ getErrorMessage("newPassword") }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmer le nouveau mot de passe</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="profileForm.invalid || isLoading"
+          >
+            <span *ngIf="isLoading">Mise à jour...</span>
+            <span *ngIf="!isLoading">Mettre à jour le profil</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Historique des réservations -->
+    <div class="profile-section">
+      <h3>Mes Réservations</h3>
+      <div
+        class="reservations-list"
+        *ngIf="userReservations.length > 0; else noReservations"
+      >
+        <div
+          class="reservation-item"
+          *ngFor="let reservation of userReservations"
+        >
+          <div class="reservation-info">
+            <h4>Réservation #{{ reservation.id }}</h4>
+            <p><strong>Événement ID:</strong> {{ reservation.eventId }}</p>
+            <p><strong>Nom:</strong> {{ reservation.fullName }}</p>
+            <p><strong>Email:</strong> {{ reservation.email }}</p>
+            <p>
+              <strong>Quantité:</strong> {{ reservation.quantity }} place(s)
+            </p>
+            <p>
+              <strong>Date de réservation:</strong>
+              {{ reservation.createdAt | date : "dd/MM/yyyy HH:mm" }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noReservations>
+        <div class="no-reservations">
+          <p>Aucune réservation trouvée.</p>
+          <button [routerLink]="['/events']" class="btn btn-primary">
+            Voir les événements
+          </button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

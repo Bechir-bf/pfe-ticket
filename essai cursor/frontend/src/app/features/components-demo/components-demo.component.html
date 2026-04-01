@@ -1,0 +1,131 @@
+<div class="components-demo">
+  <div class="demo-header">
+    <h1>🎨 Démonstration des Composants Réutilisables</h1>
+    <p>
+      Testez tous les composants créés pour votre application de réservation de
+      tickets
+    </p>
+  </div>
+
+  <div class="demo-sections">
+    <!-- Section Newsletter -->
+    <section class="demo-section">
+      <h2>📧 Composant Newsletter</h2>
+      <p>
+        Formulaire d'inscription à la newsletter avec validation et feedback
+      </p>
+      <div class="component-container">
+        <app-newsletter-form
+          (subscribeNewsletter)="onNewsletterSubscribe($event)"
+        ></app-newsletter-form>
+      </div>
+    </section>
+
+    <!-- Section Filtres -->
+    <section class="demo-section">
+      <h2>🔍 Composant Filtres</h2>
+      <p>Barre de filtres avancée pour la recherche d'événements</p>
+      <div class="component-container">
+        <app-filter-bar
+          (filterChanged)="onFilterChanged($event)"
+        ></app-filter-bar>
+      </div>
+    </section>
+
+    <!-- Section Sélecteur de Lieux -->
+    <section class="demo-section">
+      <h2>📍 Composant Sélecteur de Lieux</h2>
+      <p>Sélection et recherche de lieux d'événements avec images et détails</p>
+      <div class="component-container">
+        <app-place-selector
+          [places]="demoPlaces"
+          [showMap]="true"
+          (placeSelected)="onPlaceSelected($event)"
+        ></app-place-selector>
+      </div>
+    </section>
+
+    <!-- Section Partage Social -->
+    <section class="demo-section">
+      <h2>📱 Composant Partage Social</h2>
+      <p>Boutons de partage sur les réseaux sociaux avec compteurs</p>
+      <div class="component-container">
+        <app-social-share
+          [shareData]="demoShareData"
+          [showTitle]="true"
+          [showDescription]="true"
+          [compact]="false"
+          (shareClicked)="onShareClicked($event)"
+        ></app-social-share>
+      </div>
+
+      <!-- Version compacte -->
+      <h3>Version Compacte</h3>
+      <div class="component-container compact-version">
+        <app-social-share
+          [shareData]="demoShareData"
+          [showTitle]="false"
+          [showDescription]="false"
+          [compact]="true"
+          (shareClicked)="onShareClicked($event)"
+        ></app-social-share>
+      </div>
+    </section>
+
+    <!-- Section Footer -->
+    <section class="demo-section">
+      <h2>🦶 Composant Footer</h2>
+      <p>Pied de page complet avec navigation, newsletter et liens sociaux</p>
+      <div class="component-container">
+        <app-footer
+          (newsletterSubscribe)="onFooterNewsletterSubscribe($event)"
+        ></app-footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- Instructions d'utilisation -->
+  <div class="usage-instructions">
+    <h2>📚 Instructions d'Utilisation</h2>
+    <div class="instructions-grid">
+      <div class="instruction-card">
+        <h3>Newsletter</h3>
+        <p>
+          Entrez un email valide et cliquez sur "S'inscrire" pour tester la
+          validation et l'animation de succès.
+        </p>
+      </div>
+
+      <div class="instruction-card">
+        <h3>Filtres</h3>
+        <p>
+          Utilisez la recherche, sélectionnez des catégories, prix et dates pour
+          voir les filtres en action.
+        </p>
+      </div>
+
+      <div class="instruction-card">
+        <h3>Sélecteur de Lieux</h3>
+        <p>
+          Recherchez des lieux, filtrez par ville et sélectionnez un lieu pour
+          voir les détails.
+        </p>
+      </div>
+
+      <div class="instruction-card">
+        <h3>Partage Social</h3>
+        <p>
+          Cliquez sur les boutons de partage pour tester l'intégration avec les
+          réseaux sociaux.
+        </p>
+      </div>
+
+      <div class="instruction-card">
+        <h3>Footer</h3>
+        <p>
+          Testez la newsletter du footer et naviguez dans les différents liens.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

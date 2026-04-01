@@ -1,0 +1,30 @@
+.password-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-meter .bar {
+  width: 40px;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+}
+
+.password-meter .bar.filled:nth-child(1) {
+  background: #ef4444;
+}
+.password-meter .bar.filled:nth-child(2) {
+  background: #f59e0b;
+}
+.password-meter .bar.filled:nth-child(3) {
+  background: #10b981;
+}
+.password-meter .bar.filled:nth-child(4) {
+  background: #3b82f6;
+}
+
+.password-meter .label {
+  margin-left: 8px;
+  font-size: 0.85rem;
+}

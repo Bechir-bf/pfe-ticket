@@ -1,0 +1,372 @@
+.event-list {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+/* Carrousel infini */
+.infinite-carousel {
+  position: relative;
+  overflow: hidden; /* masque les bords */
+  margin-top: 1rem;
+  padding: 0.25rem 0; /* espace pour scrollbar tactile */
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+  animation: scroll-linear 40s linear infinite;
+  touch-action: pan-x; /* tactile */
+}
+
+/* Pause au survol/focus/interaction clavier */
+.infinite-carousel:hover .carousel-track,
+.infinite-carousel:focus .carousel-track,
+.infinite-carousel:active .carousel-track {
+  animation-play-state: paused;
+}
+
+/* Respect accessibility: réduit les animations si l’utilisateur préfère */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Vitesse adaptative selon le viewport */
+@media (min-width: 1400px) {
+  .carousel-track {
+    animation-duration: 50s;
+  }
+}
+@media (max-width: 991.98px) {
+  .carousel-track {
+    animation-duration: 35s;
+  }
+}
+@media (max-width: 640px) {
+  .carousel-track {
+    animation-duration: 28s;
+  }
+}
+
+/* Animation linéaire continue */
+@keyframes scroll-linear {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  } /* -50% car on duplique le contenu */
+}
+
+/* Carte événement */
+.event-card {
+  flex: 0 0 auto;
+  width: clamp(240px, 28vw, 320px); /* largeur responsive */
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Media: ratio 16:9, cover */
+.event-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f3f4f6;
+}
+
+.event-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Corps de la carte */
+.event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem 1rem;
+}
+.event-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #111827;
+  font-weight: 700;
+}
+.event-meta {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+.event-line {
+  margin: 0;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.event-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  .btn {
+    padding: 0.5rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: #2563eb;
+    color: #fff;
+  }
+  .btn-warning {
+    background: #f59e0b;
+    color: #111827;
+  }
+  .btn-danger {
+    background: #dc2626;
+    color: #fff;
+  }
+}
+
+/* Scrollbar (desktop) */
+.events-gallery::-webkit-scrollbar {
+  height: 10px;
+}
+.events-gallery::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+.events-gallery::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+.events-gallery::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsiveness: ajustement du nombre de colonnes visibles (taille des cartes) */
+@media (min-width: 1400px) {
+  .events-gallery {
+    grid-auto-columns: minmax(320px, 1fr);
+  }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .events-gallery {
+    grid-auto-columns: minmax(300px, 1fr);
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .events-gallery {
+    grid-auto-columns: minmax(280px, 1fr);
+  }
+}
+@media (max-width: 991.98px) {
+  .events-gallery {
+    grid-auto-columns: minmax(260px, 75%);
+  }
+}
+@media (max-width: 640px) {
+  .events-gallery {
+    grid-auto-columns: minmax(240px, 90%);
+  }
+}
+
+/* Stats (existants) */
+.filter-stats {
+  margin: 1.25rem 0;
+
+  .stats-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    padding: 1.25rem;
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-around;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .stat-item {
+    text-align: center;
+    min-width: 120px;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-bottom: 0.25rem;
+  }
+  .stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+  }
+}
+
+/* No events (existants) */
+.no-events {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+
+  i {
+    font-size: 2.5rem;
+    color: #9ca3af;
+    margin-bottom: 0.75rem;
+  }
+  h3 {
+    margin: 0 0 0.4rem 0;
+    color: #374151;
+    font-size: 1.15rem;
+  }
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+
+/* boutons details (si utilisés ailleurs) */
+.btn-details {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-details:hover {
+  background-color: #0056b3;
+}
+
+.carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0 0.5rem;
+
+  .controls-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .ctrl-btn {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    color: #111827;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: #e5e7eb;
+      transform: translateY(-1px);
+    }
+    &.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+  }
+}
+
+/* Paused state */
+.infinite-carousel.paused .carousel-track {
+  animation-play-state: paused;
+}
+
+/* Vitesse: on change juste la durée */
+.speed-slow .carousel-track {
+  animation-duration: 60s;
+}
+.speed-normal .carousel-track {
+  animation-duration: 40s;
+}
+.speed-fast .carousel-track {
+  animation-duration: 22s;
+}
+
+/* Ratio: on change le aspect-ratio */
+.ratio-16-9 .event-media {
+  aspect-ratio: 16 / 9;
+}
+.ratio-4-3 .event-media {
+  aspect-ratio: 4 / 3;
+}
+.ratio-1-1 .event-media {
+  aspect-ratio: 1 / 1;
+}
+
+.carousel-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.carousel-pagination .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carousel-pagination .dot:hover {
+  transform: scale(1.1);
+  background: #d1d5db;
+}
+.carousel-pagination .dot.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}

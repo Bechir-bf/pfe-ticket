@@ -1,0 +1,109 @@
+<div class="place-selector">
+  <div class="selector-header">
+    <h4>📍 Sélection du Lieu</h4>
+    <button
+      *ngIf="selectedPlaceId"
+      class="btn-clear"
+      (click)="clearSelection()"
+      type="button"
+      title="Effacer la sélection"
+    >
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="search-section">
+    <div class="search-input">
+      <i class="fas fa-search"></i>
+      <input
+        [(ngModel)]="searchText"
+        placeholder="Rechercher un lieu..."
+        class="search-field"
+      />
+    </div>
+
+    <!-- Filtre par ville -->
+    <div class="filter-section">
+      <select [(ngModel)]="selectedCategory" class="city-filter">
+        <option value="">Toutes les villes</option>
+        <option *ngFor="let city of cities" [value]="city">
+          {{ city }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Lieu sélectionné -->
+  <div *ngIf="getSelectedPlace()" class="selected-place">
+    <div class="place-info">
+      <div class="place-image" *ngIf="getSelectedPlace()?.imageUrl">
+        <img
+          [src]="getSelectedPlace()?.imageUrl"
+          [alt]="getSelectedPlace()?.name"
+        />
+      </div>
+      <div class="place-details">
+        <h5>{{ getSelectedPlace()?.name }}</h5>
+        <p class="place-address">
+          <i class="fas fa-map-marker-alt"></i>
+          {{ getSelectedPlace()?.address }}, {{ getSelectedPlace()?.city }}
+        </p>
+        <p class="place-capacity">
+          <i class="fas fa-users"></i>
+          Capacité: {{ getSelectedPlace()?.capacity }} personnes
+        </p>
+        <p *ngIf="getSelectedPlace()?.description" class="place-description">
+          {{ getSelectedPlace()?.description }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des lieux disponibles -->
+  <div class="places-list" *ngIf="!selectedPlaceId || showMap">
+    <div class="list-header">
+      <span class="results-count"
+        >{{ filteredPlaces.length }} lieu(x) trouvé(s)</span
+      >
+    </div>
+
+    <div class="places-grid">
+      <div
+        *ngFor="let place of filteredPlaces"
+        class="place-card"
+        [class.selected]="place.id === selectedPlaceId"
+        (click)="onPlaceSelect(place)"
+      >
+        <div class="place-image" *ngIf="place.imageUrl">
+          <img [src]="place.imageUrl" [alt]="place.name" />
+        </div>
+        <div class="place-content">
+          <h6 class="place-name">{{ place.name }}</h6>
+          <p class="place-location">
+            <i class="fas fa-map-marker-alt"></i>
+            {{ place.city }}
+          </p>
+          <p class="place-capacity">
+            <i class="fas fa-users"></i>
+            {{ place.capacity }} places
+          </p>
+          <div class="place-actions">
+            <button class="btn-select" type="button">
+              <i class="fas fa-check"></i> Sélectionner
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message si aucun lieu trouvé -->
+    <div *ngIf="filteredPlaces.length === 0" class="no-places">
+      <i class="fas fa-search"></i>
+      <p>Aucun lieu trouvé pour votre recherche</p>
+      <button class="btn-reset" (click)="clearSelection()" type="button">
+        Réinitialiser les filtres
+      </button>
+    </div>
+  </div>
+</div>

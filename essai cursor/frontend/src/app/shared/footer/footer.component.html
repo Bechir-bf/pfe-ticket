@@ -1,0 +1,79 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <span class="logo-icon">🎫</span>
+          <h3>Réservation Tickets</h3>
+        </div>
+        <p class="brand-description">
+          Votre plateforme de confiance pour réserver des billets d'événements
+          culturels, sportifs et artistiques.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-section">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/" class="footer-link">Accueil</a></li>
+        <li><a routerLink="/events" class="footer-link">Événements</a></li>
+        <li><a routerLink="/contact" class="footer-link">Contact</a></li>
+        <li><a routerLink="/about" class="footer-link">À propos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#" class="footer-link">Centre d'aide</a></li>
+        <li><a href="#" class="footer-link">FAQ</a></li>
+        <li><a href="#" class="footer-link">Conditions d'utilisation</a></li>
+        <li>
+          <a href="#" class="footer-link">Politique de confidentialité</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Newsletter</h4>
+      <p>Restez informé de nos derniers événements</p>
+      <app-newsletter-form
+        (subscribeNewsletter)="onNewsletterSubscribe($event)"
+      ></app-newsletter-form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-content">
+      <div class="copyright">
+        <p>
+          &copy; {{ currentYear }} Réservation Tickets. Tous droits réservés.
+        </p>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" class="social-link" title="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" class="social-link" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="social-link" title="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </div>
+
+      <button
+        class="scroll-to-top"
+        (click)="scrollToTop()"
+        title="Retour en haut"
+      >
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+</footer>

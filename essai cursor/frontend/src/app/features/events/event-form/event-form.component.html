@@ -1,0 +1,195 @@
+<div class="event-form-container">
+  <div class="form-header">
+    <h2>
+      {{ isEditMode ? "Modifier l'événement" : "Ajouter un nouvel événement" }}
+    </h2>
+  </div>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="event-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Nom de l'événement *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="form-control"
+          [class.is-invalid]="
+            eventForm.get('name')?.invalid && eventForm.get('name')?.touched
+          "
+        />
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            eventForm.get('name')?.invalid && eventForm.get('name')?.touched
+          "
+        >
+          {{ getErrorMessage("name") }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Catégorie *</label>
+        <select
+          id="category"
+          formControlName="category"
+          class="form-control"
+          [class.is-invalid]="
+            eventForm.get('category')?.invalid &&
+            eventForm.get('category')?.touched
+          "
+        >
+          <option value="">Sélectionner une catégorie</option>
+          <option *ngFor="let cat of categories" [value]="cat">
+            {{ cat }}
+          </option>
+        </select>
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            eventForm.get('category')?.invalid &&
+            eventForm.get('category')?.touched
+          "
+        >
+          {{ getErrorMessage("category") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="location">Lieu *</label>
+        <input
+          type="text"
+          id="location"
+          formControlName="location"
+          class="form-control"
+          [class.is-invalid]="
+            eventForm.get('location')?.invalid &&
+            eventForm.get('location')?.touched
+          "
+        />
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            eventForm.get('location')?.invalid &&
+            eventForm.get('location')?.touched
+          "
+        >
+          {{ getErrorMessage("location") }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date et heure *</label>
+        <input
+          type="datetime-local"
+          id="date"
+          formControlName="date"
+          class="form-control"
+          [class.is-invalid]="
+            eventForm.get('date')?.invalid && eventForm.get('date')?.touched
+          "
+        />
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            eventForm.get('date')?.invalid && eventForm.get('date')?.touched
+          "
+        >
+          {{ getErrorMessage("date") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="price">Prix (DT) *</label>
+        <input
+          type="number"
+          id="price"
+          formControlName="price"
+          class="form-control"
+          min="0"
+          step="0.01"
+          [class.is-invalid]="
+            eventForm.get('price')?.invalid && eventForm.get('price')?.touched
+          "
+        />
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            eventForm.get('price')?.invalid && eventForm.get('price')?.touched
+          "
+        >
+          {{ getErrorMessage("price") }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">URL de l'image *</label>
+        <input
+          type="url"
+          id="imageUrl"
+          formControlName="imageUrl"
+          class="form-control"
+          placeholder="https://example.com/image.jpg"
+          [class.is-invalid]="
+            eventForm.get('imageUrl')?.invalid &&
+            eventForm.get('imageUrl')?.touched
+          "
+        />
+        <div
+          class="invalid-feedback"
+          *ngIf="
+            eventForm.get('imageUrl')?.invalid &&
+            eventForm.get('imageUrl')?.touched
+          "
+        >
+          {{ getErrorMessage("imageUrl") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description">Description *</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        class="form-control"
+        rows="4"
+        placeholder="Décrivez votre événement..."
+        [class.is-invalid]="
+          eventForm.get('description')?.invalid &&
+          eventForm.get('description')?.touched
+        "
+      ></textarea>
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          eventForm.get('description')?.invalid &&
+          eventForm.get('description')?.touched
+        "
+      >
+        {{ getErrorMessage("description") }}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="router.navigate(['/events'])"
+      >
+        Annuler
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="eventForm.invalid"
+      >
+        {{ isEditMode ? "Modifier" : "Créer" }}
+      </button>
+    </div>
+  </form>
+</div>

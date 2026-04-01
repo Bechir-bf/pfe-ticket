@@ -1,0 +1,21 @@
+
+
+<ng-container *ngIf="event; else notFound">
+    <h2>{{event.name}}</h2>
+    <img [src]="event.imageUrl" [alt]="event.name">
+    <p><strong>Date: </strong> {{ event.date}}</p>
+    <p><strong>Lieu :</strong> {{event.location}}</p>
+    <p><strong>Catégorie : </strong> {{ event.category}}</p>
+    <p><strong>Prix : </strong> {{ event.price}} DT</p>
+    <p>{{ event.description}}</p>
+    <button routerLink="/" >Retour accueil</button>
+    <button [routerLink]="['/reserve', event.id]">
+        Réserver
+        </button>
+</ng-container>
+
+<ng-template #notFound>
+    <p>Evénement introuvable</p>
+    <button routerLink="/">Retour accueil</button>
+</ng-template>
+

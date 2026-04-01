@@ -1,0 +1,20 @@
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+}
+
+.events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;  
+}
+
+.event-card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}

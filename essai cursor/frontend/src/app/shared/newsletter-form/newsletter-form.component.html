@@ -1,0 +1,68 @@
+<div class="newsletter-container">
+  <div class="newsletter-header">
+    <h3>📧 Restez informé !</h3>
+    <p>Recevez nos dernières actualités et offres exclusives</p>
+  </div>
+
+  <!-- Message de succès -->
+  <div *ngIf="isSubscribed" class="newsletter-success">
+    <i class="fas fa-check-circle"></i>
+    <span>Merci ! Vous êtes maintenant inscrit à notre newsletter.</span>
+  </div>
+
+  <!-- Formulaire d'inscription -->
+  <form
+    *ngIf="!isSubscribed"
+    [formGroup]="newsletterForm"
+    (ngSubmit)="onSubmit()"
+    class="newsletter-form"
+  >
+    <div class="form-group">
+      <div class="input-group">
+        <span class="input-icon">
+          <i class="fas fa-envelope"></i>
+        </span>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Votre adresse email"
+          [ngClass]="{
+            'form-control': true,
+            'is-invalid':
+              newsletterForm.get('email')?.invalid &&
+              newsletterForm.get('email')?.touched
+          }"
+          autocomplete="email"
+        />
+        <button
+          type="submit"
+          class="btn-subscribe"
+          [disabled]="newsletterForm.invalid || isSubmitting"
+        >
+          <span *ngIf="isSubmitting" class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+          </span>
+          <span *ngIf="!isSubmitting">S'inscrire</span>
+        </button>
+      </div>
+
+      <!-- Message d'erreur -->
+      <div
+        class="invalid-feedback"
+        *ngIf="
+          newsletterForm.get('email')?.invalid &&
+          newsletterForm.get('email')?.touched
+        "
+      >
+        {{ getErrorMessage() }}
+      </div>
+    </div>
+  </form>
+
+  <div class="newsletter-footer">
+    <small>
+      <i class="fas fa-shield-alt"></i>
+      Vos données sont protégées et ne seront jamais partagées
+    </small>
+  </div>
+</div>
