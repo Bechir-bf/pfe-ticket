@@ -8,10 +8,15 @@
     <p><strong>Catégorie : </strong> {{ event.category}}</p>
     <p><strong>Prix : </strong> {{ event.price}} DT</p>
     <p>{{ event.description}}</p>
-    <button routerLink="/" >Retour accueil</button>
-    <button [routerLink]="['/reserve', event.id]">
-        Réserver
-        </button>
+    <button routerLink="/">Retour accueil</button>
+    <button [routerLink]="['/reserve', event.id]">Réserver</button>
+    <button
+      *ngIf="auth.hasAnyRole(['admin', 'super_admin'])"
+      class="btn btn-warning ms-1"
+      [routerLink]="['/admin/events/edit', event.id]"
+    >
+      Modifier (admin)
+    </button>
 </ng-container>
 
 <ng-template #notFound>

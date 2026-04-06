@@ -3,12 +3,14 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "concurrently -k -n api,web -c blue,green \"npm run backend\" \"wait-on tcp:127.0.0.1:3000 && ng serve\"",
+    "serve:only": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "backend": "json-server --watch db.json --port 3000",
-    "dev": "concurrently \"npm run backend\" \"npm run start\"",
+    "backend:restart": "npx kill-port 3000 && json-server --watch db.json --port 3000",
+    "dev": "npm start",
     "backend:watch": "json-server --watch db.json --port 3000 --config json-server.json"
   },
   "private": true,
@@ -28,6 +30,10 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
+    "concurrently": "^9.1.2",
+    "json-server": "^0.17.4",
+    "wait-on": "^8.0.1",
+    "kill-port": "^2.0.1",
     "@angular-devkit/build-angular": "^19.2.12",
     "@angular/cli": "^19.2.12",
     "@angular/compiler-cli": "^19.2.0",

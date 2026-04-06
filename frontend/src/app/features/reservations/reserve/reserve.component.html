@@ -1,38 +1,266 @@
-<h2>Réserver des places</h2>
-<form #f="ngForm" (ngSubmit)="submit()" style="max-width: 400px">
-    <label>
-        Nom complet<br>
-        <input
-        type="text"
-        name="fullName"
-        [(ngModel)]="reservation.fullName"
+<div class="reserve-page container py-4">
+  <div *ngIf="loadingEvent" class="text-muted" aria-live="polite">
+    Chargement de l’événement…
+  </div>
 
-        required/>
+  <div *ngIf="loadError && !loadingEvent" class="alert alert-danger" role="alert">
+    {{ loadError }}
+    <div class="mt-2">
+      <a routerLink="/events" class="btn btn-outline-secondary btn-sm">Liste des événements</a>
+    </div>
+  </div>
 
-    </label><br><br>
+  <ng-container *ngIf="event && !loadingEvent && !loadError">
+    <nav aria-label="Étapes de réservation" class="steps mb-4">
+      <ol class="steps-list">
+        <li [class.active]="step === 'details'" [class.done]="step !== 'details'">
+          Coordonnées
+        </li>
+        <li [class.active]="step === 'recap'" [class.done]="step === 'payment' || step === 'success'">
+          Récapitulatif
+        </li>
+        <li [class.active]="step === 'payment'" [class.done]="step === 'success'">
+          Paiement simulé
+        </li>
+        <li [class.active]="step === 'success'">Confirmation</li>
+      </ol>
+    </nav>
 
-    <label>
-        Adresse e-mail <br>
-        <input
-        type="email"
-        name="email"
-        [(ngModel)]="reservation.email"
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <!-- Étape 1 -->
+        <section *ngIf="step === 'details'" class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 card-title">Vos informations</h2>
+            <p class="text-muted small mb-3">
+              Événement : <strong>{{ event.name }}</strong>
+            </p>
+            <form #detailsForm="ngForm" (ngSubmit)="goToRecap()">
+              <div class="mb-3">
+                <label class="form-label" for="fullName">Nom complet</label>
+                <input
+                  id="fullName"
+                  class="form-control"
+                  type="text"
+                  name="fullName"
+                  [(ngModel)]="reservation.fullName"
+                  required
+                  minlength="2"
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="email">Adresse e-mail</label>
+                <input
+                  id="email"
+                  class="form-control"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="reservation.email"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="quantity">Nombre de places</label>
+                <input
+                  id="quantity"
+                  class="form-control"
+                  type="number"
+                  name="quantity"
+                  min="1"
+                  [(ngModel)]="reservation.quantity"
+                  required
+                />
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="!detailsForm.valid"
+                >
+                  Continuer
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="goToEvent()"
+                >
+                  Retour à l’événement
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
 
-        required/>
+        <!-- Étape 2 -->
+        <section *ngIf="step === 'recap'" class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 card-title">Récapitulatif</h2>
+            <ul class="list-unstyled mb-4">
+              <li><strong>Nom :</strong> {{ reservation.fullName }}</li>
+              <li><strong>E-mail :</strong> {{ reservation.email }}</li>
+              <li><strong>Places :</strong> {{ reservation.quantity }}</li>
+              <li><strong>Prix unitaire :</strong> {{ event.price }} {{ currencyLabel }}</li>
+              <li class="fs-5 mt-2">
+                <strong>Total :</strong> {{ totalAmount | number : '1.2-2' }}
+                {{ currencyLabel }}
+              </li>
+            </ul>
+            <p class="small text-muted">
+              Le paiement suivant est une <strong>simulation</strong> : aucune carte réelle n’est
+              débitée et aucun numéro complet n’est enregistré sur le serveur.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary" (click)="goToPayment()">
+                Passer au paiement simulé
+              </button>
+              <button type="button" class="btn btn-outline-secondary" (click)="backToDetails()">
+                Modifier
+              </button>
+            </div>
+          </div>
+        </section>
 
-    </label><br><br>
+        <!-- Étape 3 -->
+        <section *ngIf="step === 'payment'" class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 card-title">Paiement sécurisé (simulation)</h2>
+            <p class="small text-muted mb-3">
+              Saisissez des données fictives. Pour tester un refus : carte se terminant par
+              <strong>0</strong>, ou CVV <strong>000</strong>.
+            </p>
 
-    <label>
-        Nombre de places <br>
-        <input
-        type="number"
-        name="quantity"
-        min="1"
-        [(ngModel)]="reservation.quantity"
-        required/>
+            <div class="mb-3">
+              <label class="form-label" for="cardHolder">Titulaire de la carte</label>
+              <input
+                id="cardHolder"
+                class="form-control"
+                type="text"
+                name="cardHolder"
+                [(ngModel)]="cardHolder"
+                autocomplete="cc-name"
+                placeholder="Comme sur la carte"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="cardNumber">Numéro de carte</label>
+              <input
+                id="cardNumber"
+                class="form-control font-monospace"
+                type="text"
+                name="cardNumber"
+                [(ngModel)]="cardNumber"
+                autocomplete="cc-number"
+                placeholder="4242 4242 4242 4242"
+              />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="expiry">Expiration (MM/YY)</label>
+                <input
+                  id="expiry"
+                  class="form-control font-monospace"
+                  type="text"
+                  name="expiry"
+                  [(ngModel)]="expiry"
+                  autocomplete="cc-exp"
+                  placeholder="12/28"
+                />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="cvv">CVV</label>
+                <input
+                  id="cvv"
+                  class="form-control font-monospace"
+                  type="password"
+                  name="cvv"
+                  [(ngModel)]="cvv"
+                  autocomplete="cc-csc"
+                  placeholder="123"
+                />
+              </div>
+            </div>
 
-    </label><br><br>
+            <div *ngIf="paymentMessage && step === 'payment'" class="alert alert-warning" role="alert">
+              {{ paymentMessage }}
+            </div>
 
-    <button type="submit" [disabled]="!f.valid">Valider ma réservation</button>
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+              <button
+                type="button"
+                class="btn btn-success"
+                (click)="confirmPayment()"
+                [disabled]="processingPayment"
+              >
+                <span *ngIf="!processingPayment">Payer {{ totalAmount | number : '1.2-2' }} {{ currencyLabel }}</span>
+                <span *ngIf="processingPayment" class="d-inline-flex align-items-center gap-2">
+                  <span
+                    class="spinner-border spinner-border-sm"
+                    role="status"
+                    aria-hidden="true"
+                  ></span>
+                  Traitement…
+                </span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="backToRecap()"
+                [disabled]="processingPayment"
+              >
+                Retour
+              </button>
+            </div>
+          </div>
+        </section>
 
-    </form>
+        <!-- Étape 4 -->
+        <section
+          *ngIf="step === 'success'"
+          class="card shadow-sm"
+          [class.border-success]="reservationRecorded"
+          [class.border-warning]="!reservationRecorded"
+        >
+          <div class="card-body">
+            <h2 class="h4 card-title" [class.text-success]="reservationRecorded">
+              {{
+                reservationRecorded
+                  ? 'Paiement et réservation confirmés'
+                  : 'Paiement simulé accepté'
+              }}
+            </h2>
+            <p>{{ paymentMessage }}</p>
+            <p *ngIf="lastTransactionId" class="font-monospace small">
+              Référence (simulation) : <strong>{{ lastTransactionId }}</strong>
+            </p>
+            <div *ngIf="submitError" class="alert alert-warning">{{ submitError }}</div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary" (click)="finish()">
+                Retour à l’accueil
+              </button>
+              <a class="btn btn-outline-secondary" routerLink="/events">Autres événements</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col-lg-5">
+        <div class="card bg-light border-0">
+          <div class="card-body">
+            <h3 class="h6 text-uppercase text-muted">Votre sélection</h3>
+            <div class="ratio ratio-16x9 rounded overflow-hidden mb-2" *ngIf="event.imageUrl">
+              <img [src]="event.imageUrl" [alt]="event.name" class="object-fit-cover" />
+            </div>
+            <p class="fw-semibold mb-1">{{ event.name }}</p>
+            <p class="small text-muted mb-0">{{ event.date | date : 'dd/MM/yyyy HH:mm' }}</p>
+            <p class="small text-muted">{{ event.location }}</p>
+            <hr />
+            <p class="mb-0">
+              <span class="text-muted">Montant estimé</span><br />
+              <span class="fs-4 fw-bold">{{ totalAmount | number : '1.2-2' }} {{ currencyLabel }}</span>
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </ng-container>
+</div>

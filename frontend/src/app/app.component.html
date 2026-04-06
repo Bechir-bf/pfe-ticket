@@ -44,7 +44,7 @@
         </li> -->
       </ul>
 
-      <ul class="navbar-nav" *ngIf="!isLoggedIn">
+      <ul class="navbar-nav" *ngIf="!auth.isLoggedIn()">
         <li class="nav-item">
           <a class="nav-link" routerLink="/login" routerLinkActive="active">
             Connexion
@@ -57,7 +57,21 @@
         </li>
       </ul>
 
-      <ul class="navbar-nav" *ngIf="isLoggedIn">
+      <ul class="navbar-nav" *ngIf="auth.isLoggedIn()">
+        <li class="nav-item" *ngIf="auth.hasAnyRole(['admin', 'super_admin'])">
+          <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">
+            Admin
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.hasRole('super_admin')">
+          <a
+            class="nav-link text-warning"
+            routerLink="/super-admin/dashboard"
+            routerLinkActive="active"
+          >
+            Super-admin
+          </a>
+        </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/profile" routerLinkActive="active">
             Mon Profil

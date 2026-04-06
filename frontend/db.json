@@ -56,13 +56,36 @@
       "id": "1",
       "name": "Bechir Bf",
       "email": "bechir.bf2@gmail.com",
-      "password": "password123"
+      "password": "password123",
+      "role": "client"
     },
     {
       "id": "2",
       "name": "Omar Bf",
       "email": "omar.bf@gmail.com",
-      "password": "password123"
+      "password": "password123",
+      "role": "client"
+    },
+    {
+      "id": "adm1",
+      "name": "Administrateur",
+      "email": "admin@tickets.tn",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "sa1",
+      "name": "Super administrateur",
+      "email": "superadmin@tickets.tn",
+      "password": "super123",
+      "role": "super_admin"
+    },
+    {
+      "name": "superadmin",
+      "email": "superadmin@tickets.tn",
+      "password": "Superadmin123",
+      "role": "client",
+      "id": "jg7xvHF"
     }
   ],
   "reservations": [
@@ -111,6 +134,67 @@
       "fullName": "bfcx",
       "email": "bechir.bf2@gmail.com",
       "quantity": 1
+    },
+    {
+      "eventId": 5,
+      "fullName": "mohamed gzara",
+      "email": "bechir.bf2@gmail.com",
+      "quantity": 1,
+      "id": "7BJ5-W9"
+    },
+    {
+      "eventId": 1,
+      "fullName": "mohamed gzara",
+      "email": "bechir.bf2@gmail.com",
+      "quantity": 3,
+      "createdAt": "2026-04-04T12:08:33.112Z",
+      "paymentStatus": "paid",
+      "paymentReference": "SIM-1775304513112-50PBX2QU",
+      "id": "svoMkqQ"
+    },
+    {
+      "eventId": 2,
+      "fullName": "mohamed gzara",
+      "email": "bechir.bf2@gmail.com",
+      "quantity": 2,
+      "createdAt": "2026-04-04T12:15:11.210Z",
+      "paymentStatus": "paid",
+      "paymentReference": "SIM-1775304911210-MNVTW8LV",
+      "id": "jSOd9nf"
+    },
+    {
+      "eventId": 2,
+      "fullName": "mohamed gzara",
+      "email": "bechir.bf2@gmail.com",
+      "quantity": 1,
+      "createdAt": "2026-04-04T12:16:00.093Z",
+      "paymentStatus": "paid",
+      "paymentReference": "SIM-1775304960093-DJ7CI3UD",
+      "id": "2E5wXyc"
+    }
+  ],
+  "adminActivities": [
+    {
+      "id": "a1",
+      "adminId": "sa1",
+      "adminEmail": "superadmin@tickets.tn",
+      "adminName": "Super administrateur",
+      "action": "CONNEXION",
+      "targetType": "session",
+      "targetId": "",
+      "details": "Connexion au panneau super-admin (exemple)",
+      "createdAt": "2026-04-01T09:00:00.000Z"
+    },
+    {
+      "id": "a2",
+      "adminId": "adm1",
+      "adminEmail": "admin@tickets.tn",
+      "adminName": "Administrateur",
+      "action": "CONSULTATION_STATS",
+      "targetType": "dashboard",
+      "targetId": "",
+      "details": "Consultation du tableau des réservations",
+      "createdAt": "2026-04-02T14:30:00.000Z"
     }
   ],
   "messages": []

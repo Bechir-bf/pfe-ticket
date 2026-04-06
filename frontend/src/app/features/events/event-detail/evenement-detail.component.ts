@@ -3,6 +3,7 @@ import { TicketEvent } from '../../../core/models/event.model';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 import { EventService } from '../../../core/services/event.service';
 
 @Component({
@@ -17,16 +18,20 @@ export class EvenementDetailComponent implements OnInit {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly eventService: EventService
+    private readonly eventService: EventService,
+    readonly auth: AuthService
   ) {}
 
   ngOnInit(): void {
-    const id = +this.route.snapshot.paramMap.get('id')!;
-    this.eventService
-      .getEventById(id)
-      .subscribe((data: TicketEvent | undefined) => {
+    const id = this.route.snapshot.paramMap.get('id')!;
+    this.eventService.getEventById(id).subscribe({
+      next: (data) => {
         this.event = data;
-      });
+      },
+      error: () => {
+        this.event = undefined;
+      },
+    });
 
     /* Version Mock*/
     // constructor(private readonly route: ActivatedRoute,

@@ -72,7 +72,7 @@ export class RegisterComponent {
           'success',
           'Inscription réussie ! Redirection...'
         );
-        setTimeout(() => this.router.navigate(['/auth/login']), 1500);
+        setTimeout(() => this.router.navigate(['/login']), 1500);
       },
       error: (err) => {
         this.isSubmitting = false;

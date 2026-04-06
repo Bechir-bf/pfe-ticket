@@ -1,0 +1,10 @@
+{
+  "/api/events": "/events",
+  "/api/events/:id": "/events/:id",
+  "/api/reservations": "/reservations",
+  "/api/reservations/:id": "/reservations/:id",
+  "/api/users": "/users",
+  "/api/users/:id": "/users/:id",
+  "/api/adminActivities": "/adminActivities",
+  "/api/adminActivities/:id": "/adminActivities/:id"
+}

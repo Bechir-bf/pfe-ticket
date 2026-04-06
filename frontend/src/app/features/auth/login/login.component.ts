@@ -66,7 +66,14 @@ export class LoginComponent implements OnInit {
           );
           // Redirection après connexion réussie
           setTimeout(() => {
-            this.router.navigate(['/']);
+            const u = this.authService.getCurrentUser();
+            let target = '/';
+            if (u?.role === 'super_admin') {
+              target = '/super-admin/dashboard';
+            } else if (u?.role === 'admin') {
+              target = '/admin/dashboard';
+            }
+            this.router.navigate([target]);
           }, 1500);
         },
         error: (error) => {

@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TicketEvent } from '../../../core/models/event.model';
+import { AdminAuditService } from '../../../core/services/admin-audit.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { EventService } from '../../../core/services/event.service';
 import { FilterService } from '../../../core/services/filter.service';
 import {
@@ -21,6 +23,10 @@ export class EventListComponent implements OnInit {
 
   events: TicketEvent[] = [];
   filteredEvents: TicketEvent[] = [];
+  loading = true;
+  loadError: string | null = null;
+  /** true si la liste vient de /db.json (json-server arrêté). */
+  usingStaticEvents = false;
   currentFilters: FilterOptions = {
     search: '',
     category: '',
@@ -50,19 +56,29 @@ export class EventListComponent implements OnInit {
 
   constructor(
     private readonly eventService: EventService,
-    private readonly filterService: FilterService
+    private readonly filterService: FilterService,
+    readonly auth: AuthService,
+    private readonly audit: AdminAuditService
   ) {}
 
   ngOnInit(): void {
     this.eventService.getEvents().subscribe({
       next: (data) => {
+        this.loading = false;
+        this.loadError = null;
+        this.usingStaticEvents = this.eventService.eventsWereLoadedFromStaticFile();
         this.events = data;
         this.filteredEvents = data;
         this.updateFilterStats();
         this.recomputePagination();
       },
-      error: (err) =>
-        console.error('Erreur lors du chargement des événements', err),
+      error: (err) => {
+        this.loading = false;
+        this.usingStaticEvents = false;
+        this.loadError =
+          "Impossible de charger les événements (API et fichier db.json). Vérifiez le dossier frontend, puis lancez : npm start (recommandé) ou npm run serve:only avec npm run backend dans un autre terminal.";
+        console.error('Erreur lors du chargement des événements', err);
+      },
     });
   }
 
@@ -162,12 +178,19 @@ export class EventListComponent implements OnInit {
     return this.filterService.getAvailablePriceRanges(this.events);
   }
 
-  deleteEvent(id: number): void {
+  deleteEvent(id: number | string): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cet événement ?')) {
       this.eventService.deleteEvent(id).subscribe({
         next: () => {
-          this.events = this.events.filter((e) => e.id !== id);
-          this.filteredEvents = this.filteredEvents.filter((e) => e.id !== id);
+          if (this.auth.hasAnyRole(['admin', 'super_admin'])) {
+            this.audit
+              .log('SUPPRESSION_EVENEMENT', 'event', String(id), '')
+              .subscribe();
+          }
+          this.events = this.events.filter((e) => String(e.id) !== String(id));
+          this.filteredEvents = this.filteredEvents.filter(
+            (e) => String(e.id) !== String(id)
+          );
           this.recomputePagination();
         },
         error: (err) => {

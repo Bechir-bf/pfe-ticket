@@ -1,0 +1,35 @@
+<div class="super-shell">
+  <aside class="super-sidebar border-end bg-black text-white">
+    <div class="p-3 border-bottom border-secondary">
+      <span class="fw-bold text-warning">Super-admin</span>
+    </div>
+    <nav class="nav flex-column p-3 gap-1">
+      <a
+        routerLink="/super-admin/dashboard"
+        routerLinkActive="active"
+        class="nav-link text-white-50 rounded"
+        >Vue d’ensemble</a
+      >
+      <a
+        routerLink="/super-admin/admins"
+        routerLinkActive="active"
+        class="nav-link text-white-50 rounded"
+        >Administrateurs</a
+      >
+      <a
+        routerLink="/super-admin/activity"
+        routerLinkActive="active"
+        class="nav-link text-white-50 rounded"
+        >Journal d’activité</a
+      >
+      <hr class="border-secondary my-2" />
+      <a routerLink="/admin/dashboard" class="nav-link text-white-50 rounded"
+        >← Espace admin</a
+      >
+      <a routerLink="/" class="nav-link text-white-50 rounded">← Site public</a>
+    </nav>
+  </aside>
+  <main class="super-main">
+    <router-outlet />
+  </main>
+</div>

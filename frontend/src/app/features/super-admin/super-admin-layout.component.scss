@@ -1,0 +1,25 @@
+.super-shell {
+  display: flex;
+  min-height: calc(100vh - 120px);
+}
+
+.super-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+
+  .nav-link.active {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107 !important;
+  }
+
+  .nav-link:hover {
+    color: #fff !important;
+  }
+}
+
+.super-main {
+  flex: 1;
+  padding: 1.5rem;
+  background: #fff;
+  overflow-x: auto;
+}

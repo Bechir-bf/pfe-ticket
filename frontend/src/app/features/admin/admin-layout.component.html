@@ -1,0 +1,39 @@
+<div class="admin-shell">
+  <aside class="admin-sidebar border-end bg-dark text-white">
+    <div class="p-3 border-bottom border-secondary">
+      <a routerLink="/" class="text-white text-decoration-none fw-bold">← Site public</a>
+    </div>
+    <nav class="nav flex-column p-3 gap-1">
+      <a
+        routerLink="/admin/dashboard"
+        routerLinkActive="active"
+        class="nav-link text-white-50 rounded"
+        >Tableau de bord</a
+      >
+      <a
+        routerLink="/admin/events"
+        routerLinkActive="active"
+        class="nav-link text-white-50 rounded"
+        >Événements</a
+      >
+      <a
+        routerLink="/admin/reservations"
+        routerLinkActive="active"
+        class="nav-link text-white-50 rounded"
+        >Réservations & stats</a
+      >
+      <hr class="border-secondary my-2" />
+      <a
+        *ngIf="auth.hasRole('super_admin')"
+        routerLink="/super-admin/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="nav-link text-warning rounded"
+        >Super-administration</a
+      >
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <router-outlet />
+  </main>
+</div>

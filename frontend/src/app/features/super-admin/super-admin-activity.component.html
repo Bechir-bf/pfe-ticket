@@ -1,0 +1,39 @@
+<div class="container-fluid">
+  <h1 class="h3 mb-4">Journal d’activité des administrateurs</h1>
+  <p class="text-muted small mb-3">
+    Actions enregistrées lors des opérations sur les événements et la gestion des comptes
+    (simulation via json-server).
+  </p>
+
+  <div *ngIf="loading">Chargement…</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="table-responsive card shadow-sm" *ngIf="!loading && !error">
+    <table class="table table-sm table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Administrateur</th>
+          <th>Action</th>
+          <th>Cible</th>
+          <th>Détails</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of activities">
+          <td class="text-nowrap">{{ a.createdAt | date : 'medium' }}</td>
+          <td>
+            <div class="fw-semibold">{{ a.adminName }}</div>
+            <div class="small text-muted">{{ a.adminEmail }}</div>
+          </td>
+          <td><code>{{ a.action }}</code></td>
+          <td>
+            <span class="text-muted">{{ a.targetType }}</span>
+            <span *ngIf="a.targetId"> #{{ a.targetId }}</span>
+          </td>
+          <td class="small">{{ a.details }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

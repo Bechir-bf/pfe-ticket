@@ -1,15 +1,26 @@
 <div class="event-list">
   <div class="event-header">
     <h2>Liste des événements</h2>
-    <button class="btn btn-success" [routerLink]="['/event/new']">
+    <a
+      *ngIf="auth.hasAnyRole(['admin', 'super_admin'])"
+      class="btn btn-success"
+      routerLink="/admin/events/new"
+    >
       <i class="fas fa-plus"></i> Nouvel événement
-    </button>
+    </a>
   </div>
 
-  <app-filter-bar (filterChanged)="onFilter($event)"></app-filter-bar>
+  <app-filter-bar
+    *ngIf="!loadError"
+    (filterChanged)="onFilter($event)"
+  ></app-filter-bar>
 
   <!-- Contrôles du carrousel -->
-  <div class="carousel-controls" aria-label="Contrôles de la galerie">
+  <div
+    class="carousel-controls"
+    *ngIf="!loading && !loadError && filteredEvents.length > 0"
+    aria-label="Contrôles de la galerie"
+  >
     <div class="controls-group" role="group" aria-label="Défilement">
       <button
         class="ctrl-btn"
@@ -127,7 +138,34 @@
     <p>Essayez de modifier vos critères de recherche ou de filtrage.</p>
   </div>
 
-  <div *ngIf="events.length === 0" class="no-events">
+  <div *ngIf="loading" class="no-events" aria-live="polite">
+    <p>Chargement des événements…</p>
+  </div>
+
+  <div
+    *ngIf="usingStaticEvents && !loadError"
+    class="alert alert-info"
+    role="status"
+  >
+    <strong>Mode lecture seule</strong>
+    <p class="mb-0">
+      Les événements viennent du fichier local (json-server n’est pas joignable).
+      Pour créer, modifier ou supprimer côté serveur, lancez
+      <code>npm start</code> ou <code>npm run backend</code> puis rechargez la page.
+      Si le port 3000 est déjà pris, utilisez <code>npm run backend:restart</code>
+      (libère le port puis redémarre json-server).
+    </p>
+  </div>
+
+  <div *ngIf="loadError" class="alert alert-warning" role="alert">
+    <strong>Chargement impossible</strong>
+    <p class="mb-0">{{ loadError }}</p>
+  </div>
+
+  <div
+    *ngIf="!loading && !loadError && events.length === 0"
+    class="no-events"
+  >
     <i class="fas fa-calendar-times"></i>
     <h3>Aucun événement disponible</h3>
     <p>Il n'y a actuellement aucun événement dans la base de données.</p>
@@ -136,6 +174,7 @@
   <!-- Galerie horizontale continue (infinite loop) -->
   <div
     class="infinite-carousel"
+    *ngIf="!loading && !loadError && filteredEvents.length > 0"
     [ngClass]="[speedClass, ratioClass, paused ? 'paused' : '']"
     aria-label="Galerie des événements"
     tabindex="0"
@@ -173,13 +212,19 @@
               >
                 Voir détails
               </button>
-              <button
+              <a
+                *ngIf="auth.hasAnyRole(['admin', 'super_admin'])"
                 class="btn btn-warning"
-                [routerLink]="['/event/edit', event.id]"
+                [routerLink]="['/admin/events/edit', event.id]"
               >
                 Modifier
-              </button>
-              <button class="btn btn-danger" (click)="deleteEvent(event.id!)">
+              </a>
+              <button
+                *ngIf="auth.hasAnyRole(['admin', 'super_admin'])"
+                type="button"
+                class="btn btn-danger"
+                (click)="deleteEvent(event.id!)"
+              >
                 Supprimer
               </button>
             </div>
@@ -192,7 +237,7 @@
   <!-- Pagination -->
   <div
     class="carousel-pagination"
-    *ngIf="pageCount > 1"
+    *ngIf="!loading && !loadError && pageCount > 1"
     role="tablist"
     aria-label="Pagination de la galerie"
   >

@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TicketEvent } from '../../../core/models/event.model';
+import { AdminAuditService } from '../../../core/services/admin-audit.service';
 import { EventService } from '../../../core/services/event.service';
 
 @Component({
@@ -20,7 +21,8 @@ import { EventService } from '../../../core/services/event.service';
 export class EventFormComponent implements OnInit {
   eventForm: FormGroup;
   isEditMode = false;
-  eventId: number | null = null;
+  eventId: string | number | null = null;
+  adminZone = false;
   categories = [
     'Musique',
     'Théâtre',
@@ -35,7 +37,8 @@ export class EventFormComponent implements OnInit {
     private fb: FormBuilder,
     private eventService: EventService,
     public router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private readonly audit: AdminAuditService
   ) {
     this.eventForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
@@ -49,16 +52,22 @@ export class EventFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.adminZone = !!this.route.snapshot.data['adminZone'];
+    this.route.data.subscribe((d) => {
+      this.adminZone = !!d['adminZone'];
+    });
+
     this.route.params.subscribe((params) => {
-      if (params['id']) {
+      const pid = params['id'];
+      if (pid) {
         this.isEditMode = true;
-        this.eventId = +params['id'];
-        this.loadEvent(this.eventId);
+        this.eventId = pid;
+        this.loadEvent(pid);
       }
     });
   }
 
-  loadEvent(id: number): void {
+  loadEvent(id: string | number): void {
     this.eventService.getEventById(id).subscribe({
       next: (event) => {
         this.eventForm.patchValue({
@@ -82,14 +91,34 @@ export class EventFormComponent implements OnInit {
     return date.toISOString().slice(0, 16);
   }
 
+  private afterSaveNavigate(): void {
+    if (this.adminZone) {
+      this.router.navigate(['/admin/events']);
+    } else {
+      this.router.navigate(['/events']);
+    }
+  }
+
+  cancel(): void {
+    this.afterSaveNavigate();
+  }
+
   onSubmit(): void {
     if (this.eventForm.valid) {
       const eventData: TicketEvent = this.eventForm.value;
 
-      if (this.isEditMode && this.eventId) {
+      if (this.isEditMode && this.eventId != null) {
         this.eventService.updateEvent(this.eventId, eventData).subscribe({
           next: () => {
-            this.router.navigate(['/events']);
+            this.audit
+              .log(
+                'MODIFICATION_EVENEMENT',
+                'event',
+                String(this.eventId),
+                eventData.name
+              )
+              .subscribe();
+            this.afterSaveNavigate();
           },
           error: (err) => {
             console.error('Erreur lors de la modification', err);
@@ -98,7 +127,10 @@ export class EventFormComponent implements OnInit {
       } else {
         this.eventService.createEvent(eventData).subscribe({
           next: () => {
-            this.router.navigate(['/events']);
+            this.audit
+              .log('CREATION_EVENEMENT', 'event', '', eventData.name)
+              .subscribe();
+            this.afterSaveNavigate();
           },
           error: (err) => {
             console.error('Erreur lors de la création', err);
